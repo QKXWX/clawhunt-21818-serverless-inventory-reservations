@@ -1,0 +1,8 @@
+{
+  "Records": [
+    {
+      "messageId": "demo-msg-1",
+      "body": "{\"event_id\":\"demo-evt-1\",\"reservation_id\":\"demo-res-1\",\"sku\":\"SKU-001\",\"quantity\":2,\"action\":\"reserve\"}"
+    }
+  ]
+}

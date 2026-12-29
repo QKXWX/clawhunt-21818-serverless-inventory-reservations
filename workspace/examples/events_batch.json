@@ -1,0 +1,16 @@
+{
+  "Records": [
+    {
+      "messageId": "demo-msg-1",
+      "body": "{\"event_id\":\"demo-evt-1\",\"reservation_id\":\"demo-res-1\",\"sku\":\"SKU-001\",\"quantity\":2,\"action\":\"reserve\"}"
+    },
+    {
+      "messageId": "demo-msg-2",
+      "body": "{\"event_id\":\"demo-evt-2\",\"reservation_id\":\"demo-res-2\",\"sku\":\"SKU-002\",\"quantity\":1,\"action\":\"reserve\"}"
+    },
+    {
+      "messageId": "demo-msg-3",
+      "body": "{\"event_id\":\"demo-evt-3\",\"reservation_id\":\"demo-res-1\",\"action\":\"release\"}"
+    }
+  ]
+}

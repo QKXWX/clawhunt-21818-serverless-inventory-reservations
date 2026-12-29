@@ -1,0 +1,272 @@
+test_basic_reserve_release_and_snapshots (test_verifier.VerifierTests.test_basic_reserve_release_and_snapshots) ... ERROR
+test_concurrent_reservations_for_two_units_never_oversell (test_verifier.VerifierTests.test_concurrent_reservations_for_two_units_never_oversell) ... FAIL
+test_concurrent_reservations_never_oversell_last_unit (test_verifier.VerifierTests.test_concurrent_reservations_never_oversell_last_unit) ... FAIL
+test_default_store_persists_when_context_is_absent (test_verifier.VerifierTests.test_default_store_persists_when_context_is_absent) ... FAIL
+test_duplicate_event_id_in_same_batch_is_idempotent (test_verifier.VerifierTests.test_duplicate_event_id_in_same_batch_is_idempotent) ... ERROR
+test_empty_and_missing_records_return_zeroes (test_verifier.VerifierTests.test_empty_and_missing_records_return_zeroes) ... ok
+test_event_id_is_global_across_actions (test_verifier.VerifierTests.test_event_id_is_global_across_actions) ... ERROR
+test_failed_attempts_do_not_consume_event_id (test_verifier.VerifierTests.test_failed_attempts_do_not_consume_event_id) ... ERROR
+test_failed_message_ids_are_deduplicated (test_verifier.VerifierTests.test_failed_message_ids_are_deduplicated) ... ERROR
+test_handler_does_not_precheck_stock_outside_store (test_verifier.VerifierTests.test_handler_does_not_precheck_stock_outside_store) ... ERROR
+test_idempotency_across_invocations_and_new_store_isolation (test_verifier.VerifierTests.test_idempotency_across_invocations_and_new_store_isolation) ... ERROR
+test_invalid_record_does_not_consume_event_id (test_verifier.VerifierTests.test_invalid_record_does_not_consume_event_id) ... ERROR
+test_multi_sku_isolation_and_only_touched_stock_is_returned (test_verifier.VerifierTests.test_multi_sku_isolation_and_only_touched_stock_is_returned) ... ERROR
+test_non_list_records_and_non_dict_event_raise_value_error (test_verifier.VerifierTests.test_non_list_records_and_non_dict_event_raise_value_error) ... 
+  test_non_list_records_and_non_dict_event_raise_value_error (test_verifier.VerifierTests.test_non_list_records_and_non_dict_event_raise_value_error) (event='not-a-dict') ... ERROR
+  test_non_list_records_and_non_dict_event_raise_value_error (test_verifier.VerifierTests.test_non_list_records_and_non_dict_event_raise_value_error) (event={'Records': 'not-a-list'}) ... ERROR
+  test_non_list_records_and_non_dict_event_raise_value_error (test_verifier.VerifierTests.test_non_list_records_and_non_dict_event_raise_value_error) (event={'Records': None}) ... ERROR
+  test_non_list_records_and_non_dict_event_raise_value_error (test_verifier.VerifierTests.test_non_list_records_and_non_dict_event_raise_value_error) (event={'Records': {'messageId': 'msg-1'}}) ... ERROR
+test_partial_failures_are_isolated_and_ordered (test_verifier.VerifierTests.test_partial_failures_are_isolated_and_ordered) ... ERROR
+test_randomized_batches_match_independent_oracle (test_verifier.VerifierTests.test_randomized_batches_match_independent_oracle) ... ERROR
+test_release_semantics_duplicate_already_released_not_found (test_verifier.VerifierTests.test_release_semantics_duplicate_already_released_not_found) ... ERROR
+test_reserve_conflict_on_existing_reservation_id (test_verifier.VerifierTests.test_reserve_conflict_on_existing_reservation_id) ... ERROR
+test_store_failure_is_isolated (test_verifier.VerifierTests.test_store_failure_is_isolated) ... ERROR
+test_whitespace_identifiers_are_trimmed (test_verifier.VerifierTests.test_whitespace_identifiers_are_trimmed) ... ERROR
+
+======================================================================
+ERROR: test_basic_reserve_release_and_snapshots (test_verifier.VerifierTests.test_basic_reserve_release_and_snapshots)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 188, in test_basic_reserve_release_and_snapshots
+    result = handler({"Records": records}, context_for(store))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\workspace\inventory\handler.py", line 46, in handler
+    raise ValueError(f"insufficient stock for {sku}")
+ValueError: insufficient stock for SKU-A
+
+======================================================================
+ERROR: test_duplicate_event_id_in_same_batch_is_idempotent (test_verifier.VerifierTests.test_duplicate_event_id_in_same_batch_is_idempotent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 248, in test_duplicate_event_id_in_same_batch_is_idempotent
+    result = handler({"Records": records}, context_for(store))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\workspace\inventory\handler.py", line 46, in handler
+    raise ValueError(f"insufficient stock for {sku}")
+ValueError: insufficient stock for SKU-A
+
+======================================================================
+ERROR: test_event_id_is_global_across_actions (test_verifier.VerifierTests.test_event_id_is_global_across_actions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 271, in test_event_id_is_global_across_actions
+    result = handler({"Records": records}, context_for(store))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\workspace\inventory\handler.py", line 46, in handler
+    raise ValueError(f"insufficient stock for {sku}")
+ValueError: insufficient stock for SKU-A
+
+======================================================================
+ERROR: test_failed_attempts_do_not_consume_event_id (test_verifier.VerifierTests.test_failed_attempts_do_not_consume_event_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 335, in test_failed_attempts_do_not_consume_event_id
+    result = handler({"Records": records}, context_for(store))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\workspace\inventory\handler.py", line 46, in handler
+    raise ValueError(f"insufficient stock for {sku}")
+ValueError: insufficient stock for SKU-A
+
+======================================================================
+ERROR: test_failed_message_ids_are_deduplicated (test_verifier.VerifierTests.test_failed_message_ids_are_deduplicated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 593, in test_failed_message_ids_are_deduplicated
+    result = handler({"Records": records}, context_for(store))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\workspace\inventory\handler.py", line 36, in handler
+    body = json.loads(record["body"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\json\decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+
+======================================================================
+ERROR: test_handler_does_not_precheck_stock_outside_store (test_verifier.VerifierTests.test_handler_does_not_precheck_stock_outside_store)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 681, in test_handler_does_not_precheck_stock_outside_store
+    result = handler({"Records": records}, context_for(store))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\workspace\inventory\handler.py", line 46, in handler
+    raise ValueError(f"insufficient stock for {sku}")
+ValueError: insufficient stock for SKU-A
+
+======================================================================
+ERROR: test_idempotency_across_invocations_and_new_store_isolation (test_verifier.VerifierTests.test_idempotency_across_invocations_and_new_store_isolation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 287, in test_idempotency_across_invocations_and_new_store_isolation
+    first = handler({"Records": batch}, context_for(store))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\workspace\inventory\handler.py", line 46, in handler
+    raise ValueError(f"insufficient stock for {sku}")
+ValueError: insufficient stock for SKU-A
+
+======================================================================
+ERROR: test_invalid_record_does_not_consume_event_id (test_verifier.VerifierTests.test_invalid_record_does_not_consume_event_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 540, in test_invalid_record_does_not_consume_event_id
+    result = handler({"Records": records}, context_for(store))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\workspace\inventory\handler.py", line 69, in handler
+    raise ValueError(f"unsupported action: {action}")
+ValueError: unsupported action: cancel
+
+======================================================================
+ERROR: test_multi_sku_isolation_and_only_touched_stock_is_returned (test_verifier.VerifierTests.test_multi_sku_isolation_and_only_touched_stock_is_returned)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 221, in test_multi_sku_isolation_and_only_touched_stock_is_returned
+    result = handler({"Records": records}, context_for(store))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\workspace\inventory\handler.py", line 46, in handler
+    raise ValueError(f"insufficient stock for {sku}")
+ValueError: insufficient stock for SKU-A
+
+======================================================================
+ERROR: test_non_list_records_and_non_dict_event_raise_value_error (test_verifier.VerifierTests.test_non_list_records_and_non_dict_event_raise_value_error) (event='not-a-dict')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 610, in test_non_list_records_and_non_dict_event_raise_value_error
+    handler(event, context_for(store))
+  File "<repo>\workspace\inventory\handler.py", line 30, in handler
+    records = event.get("Records", [])
+              ^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'
+
+======================================================================
+ERROR: test_non_list_records_and_non_dict_event_raise_value_error (test_verifier.VerifierTests.test_non_list_records_and_non_dict_event_raise_value_error) (event={'Records': 'not-a-list'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 610, in test_non_list_records_and_non_dict_event_raise_value_error
+    handler(event, context_for(store))
+  File "<repo>\workspace\inventory\handler.py", line 36, in handler
+    body = json.loads(record["body"])
+                      ~~~~~~^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+
+======================================================================
+ERROR: test_non_list_records_and_non_dict_event_raise_value_error (test_verifier.VerifierTests.test_non_list_records_and_non_dict_event_raise_value_error) (event={'Records': None})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 610, in test_non_list_records_and_non_dict_event_raise_value_error
+    handler(event, context_for(store))
+  File "<repo>\workspace\inventory\handler.py", line 35, in handler
+    for record in records:
+                  ^^^^^^^
+TypeError: 'NoneType' object is not iterable
+
+======================================================================
+ERROR: test_non_list_records_and_non_dict_event_raise_value_error (test_verifier.VerifierTests.test_non_list_records_and_non_dict_event_raise_value_error) (event={'Records': {'messageId': 'msg-1'}})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 610, in test_non_list_records_and_non_dict_event_raise_value_error
+    handler(event, context_for(store))
+  File "<repo>\workspace\inventory\handler.py", line 36, in handler
+    body = json.loads(record["body"])
+                      ~~~~~~^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+
+======================================================================
+ERROR: test_partial_failures_are_isolated_and_ordered (test_verifier.VerifierTests.test_partial_failures_are_isolated_and_ordered)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 498, in test_partial_failures_are_isolated_and_ordered
+    result = handler({"Records": records}, context_for(store))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\workspace\inventory\handler.py", line 46, in handler
+    raise ValueError(f"insufficient stock for {sku}")
+ValueError: insufficient stock for SKU-A
+
+======================================================================
+ERROR: test_randomized_batches_match_independent_oracle (test_verifier.VerifierTests.test_randomized_batches_match_independent_oracle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 717, in test_randomized_batches_match_independent_oracle
+    result = handler({"Records": batch}, context_for(store))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\workspace\inventory\handler.py", line 46, in handler
+    raise ValueError(f"insufficient stock for {sku}")
+ValueError: insufficient stock for SKU-R3
+
+======================================================================
+ERROR: test_release_semantics_duplicate_already_released_not_found (test_verifier.VerifierTests.test_release_semantics_duplicate_already_released_not_found)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 375, in test_release_semantics_duplicate_already_released_not_found
+    first = handler({"Records": first_records}, context_for(store))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\workspace\inventory\handler.py", line 46, in handler
+    raise ValueError(f"insufficient stock for {sku}")
+ValueError: insufficient stock for SKU-A
+
+======================================================================
+ERROR: test_reserve_conflict_on_existing_reservation_id (test_verifier.VerifierTests.test_reserve_conflict_on_existing_reservation_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 427, in test_reserve_conflict_on_existing_reservation_id
+    result = handler({"Records": records}, context_for(store))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\workspace\inventory\handler.py", line 46, in handler
+    raise ValueError(f"insufficient stock for {sku}")
+ValueError: insufficient stock for SKU-A
+
+======================================================================
+ERROR: test_store_failure_is_isolated (test_verifier.VerifierTests.test_store_failure_is_isolated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 563, in test_store_failure_is_isolated
+    result = handler({"Records": records}, context_for(store))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\workspace\inventory\handler.py", line 46, in handler
+    raise ValueError(f"insufficient stock for {sku}")
+ValueError: insufficient stock for SKU-A
+
+======================================================================
+ERROR: test_whitespace_identifiers_are_trimmed (test_verifier.VerifierTests.test_whitespace_identifiers_are_trimmed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 649, in test_whitespace_identifiers_are_trimmed
+    result = handler({"Records": records}, context_for(store))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\workspace\inventory\handler.py", line 46, in handler
+    raise ValueError(f"insufficient stock for {sku}")
+ValueError: insufficient stock for   SKU-A  
+
+======================================================================
+FAIL: test_concurrent_reservations_for_two_units_never_oversell (test_verifier.VerifierTests.test_concurrent_reservations_for_two_units_never_oversell)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 784, in test_concurrent_reservations_for_two_units_never_oversell
+    self.assertNotIsInstance(item, BaseException, f"handler thread raised: {item!r}")
+AssertionError: ValueError('insufficient stock for SKU-LIMITED') is an instance of <class 'BaseException'> : handler thread raised: ValueError('insufficient stock for SKU-LIMITED')
+
+======================================================================
+FAIL: test_concurrent_reservations_never_oversell_last_unit (test_verifier.VerifierTests.test_concurrent_reservations_never_oversell_last_unit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 732, in test_concurrent_reservations_never_oversell_last_unit
+    self.assertNotIsInstance(item, BaseException, f"handler thread raised: {item!r}")
+AssertionError: ValueError('insufficient stock for SKU-LAST') is an instance of <class 'BaseException'> : handler thread raised: ValueError('insufficient stock for SKU-LAST')
+
+======================================================================
+FAIL: test_default_store_persists_when_context_is_absent (test_verifier.VerifierTests.test_default_store_persists_when_context_is_absent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 634, in test_default_store_persists_when_context_is_absent
+    self.assertEqual(retry["processed"], 0)
+AssertionError: 1 != 0
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.006s
+
+FAILED (failures=3, errors=19)

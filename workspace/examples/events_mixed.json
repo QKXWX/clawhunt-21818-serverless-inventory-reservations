@@ -1,0 +1,28 @@
+{
+  "Records": [
+    {
+      "messageId": "mixed-msg-1",
+      "body": "{\"event_id\":\"mixed-evt-1\",\"reservation_id\":\"mixed-res-1\",\"sku\":\"SKU-003\",\"quantity\":2,\"action\":\"reserve\"}"
+    },
+    {
+      "messageId": "mixed-msg-2",
+      "body": "{this is not valid json"
+    },
+    {
+      "messageId": "mixed-msg-3",
+      "body": "{\"event_id\":\"mixed-evt-3\",\"reservation_id\":\"mixed-res-3\",\"sku\":\"SKU-003\",\"quantity\":1,\"action\":\"reserve\"}"
+    },
+    {
+      "messageId": "mixed-msg-4",
+      "body": "{\"event_id\":\"mixed-evt-4\",\"reservation_id\":\"mixed-res-missing\",\"action\":\"release\"}"
+    },
+    {
+      "messageId": "mixed-msg-5",
+      "body": "{\"event_id\":\"mixed-evt-1\",\"reservation_id\":\"mixed-res-5\",\"sku\":\"SKU-001\",\"quantity\":1,\"action\":\"reserve\"}"
+    },
+    {
+      "messageId": "mixed-msg-6",
+      "body": "{\"event_id\":\"mixed-evt-6\",\"reservation_id\":\"mixed-res-6\",\"sku\":\"SKU-004\",\"quantity\":1,\"action\":\"reserve\"}"
+    }
+  ]
+}
